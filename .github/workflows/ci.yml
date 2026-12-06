@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.8', '3.10', '3.12', '3.13']
+        python: ['3.10', '3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,10 +30,14 @@ jobs:
           python run.py demo audit --sarif > demo.sarif
           python run.py checks
 
-  python36:
-    name: Python 3.6 (JetPack 4 / Ubuntu 18.04)
+  old-python:
+    name: Python ${{ matrix.python }} (container)
     runs-on: ubuntu-latest
-    container: python:3.6-slim
+    container: python:${{ matrix.python }}-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.6', '3.8']   # 3.6 is JetPack 4 / Ubuntu 18.04, 3.8 is JetPack 5 / Ubuntu 20.04
     steps:
       - uses: actions/checkout@v4
       - run: python -m unittest discover -s tests -v
