@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.8', '3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (every check, every fix and undo on the demo machines, web UI security)
+        run: python -m unittest discover -s tests -v
+      - name: Demo report
+        run: |
+          python run.py demo audit --all
+          python run.py demo audit --sarif > demo.sarif
+          python run.py checks
+
+  python36:
+    name: Python 3.6 (JetPack 4 / Ubuntu 18.04)
+    runs-on: ubuntu-latest
+    container: python:3.6-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -v
+
+  real-system:
+    name: Real fixes and undo on Ubuntu ${{ matrix.ubuntu }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ubuntu: ['22.04', '24.04']
+        runner: [ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Systemd containers that look like a Jetson robot kit
+        run: tests/container/run_container_tests.sh ${{ matrix.ubuntu }}

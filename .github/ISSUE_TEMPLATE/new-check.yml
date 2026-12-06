@@ -1,0 +1,19 @@
+name: Suggest a check
+description: Something risky on Jetsons that the tool does not catch yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it look for?
+      description: The file, setting, service or version, and why it matters on a robot or edge device.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: How would you fix it?
+  - type: input
+    id: source
+    attributes:
+      label: Source (NVIDIA docs, CIS ID, vendor wiki, CVE...)

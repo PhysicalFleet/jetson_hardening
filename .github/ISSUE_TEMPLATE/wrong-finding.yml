@@ -1,0 +1,28 @@
+name: Wrong finding or broken fix
+description: A check is wrong on your Jetson, or a fix or undo did not work.
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Jetson module and JetPack version
+      placeholder: Orin Nano 8GB, JetPack 6.2.1 (L4T 36.4.4)
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Check id
+      placeholder: ssh-password-auth
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: Output of `sudo python3 run.py audit --format md` (remove anything private).
+      render: markdown

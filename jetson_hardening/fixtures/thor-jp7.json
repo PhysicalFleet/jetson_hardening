@@ -1,0 +1,303 @@
+{
+ "description": "A Thor developer kit on JetPack 7.1: firewall on, but SSH passwords re-enabled by cloud-init and NVIDIA's November 2026 fixes only exist for JetPack 7.2.",
+ "dirs": [
+  "/etc/ssh/sshd_config.d",
+  "/etc/sysctl.d",
+  "/etc/modprobe.d",
+  "/var/lib/docker/containers"
+ ],
+ "files": {
+  "/etc/apt/apt.conf.d/20auto-upgrades": "APT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"0\";\n",
+  "/etc/apt/sources.list.d/nvidia-l4t-apt-source.list": "deb https://repo.download.nvidia.com/jetson/common r38.4 main\ndeb https://repo.download.nvidia.com/jetson/som r38.4 main\n",
+  "/etc/default/ufw": "# /etc/default/ufw\nIPV6=yes\nDEFAULT_INPUT_POLICY=\"DROP\"\nDEFAULT_OUTPUT_POLICY=\"ACCEPT\"\nDEFAULT_FORWARD_POLICY=\"DROP\"\nDEFAULT_APPLICATION_POLICY=\"SKIP\"\nMANAGE_BUILTINS=no\nIPT_SYSCTL=/etc/ufw/sysctl.conf\n",
+  "/etc/docker/daemon.json": "{\n    \"runtimes\": {\n        \"nvidia\": {\n            \"args\": [],\n            \"path\": \"nvidia-container-runtime\"\n        }\n    }\n}\n",
+  "/etc/gdm3/custom.conf": "# GDM configuration storage\n[daemon]\n# AutomaticLoginEnable = true\n# AutomaticLogin = user1\n[security]\n\n[xdmcp]\n\n[chooser]\n\n[debug]\n",
+  "/etc/group": "root:x:0:\nadm:x:4:syslog,jetson\nsudo:x:27:jetson\nvideo:x:44:jetson\ngdm:x:128:\ndocker:x:998:jetson\njetson:x:1000:\ni2c:x:999:jetson\n",
+  "/etc/hostname": "thor\n",
+  "/etc/machine-id": "a3f19c2b7d4e4f0a9b1c2d3e4f5a6b7c\n",
+  "/etc/nv_tegra_release": "# R38 (release), REVISION: 4.0, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025\n",
+  "/etc/os-release": "PRETTY_NAME=\"Ubuntu 24.04.3 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION_CODENAME=noble\nID=ubuntu\n",
+  "/etc/passwd": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nbin:x:2:2:bin:/bin:/usr/sbin/nologin\nsys:x:3:3:sys:/dev:/usr/sbin/nologin\nsync:x:4:65534:sync:/bin:/bin/sync\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nsystemd-network:x:100:102:systemd Network Management,,,:/run/systemd:/usr/sbin/nologin\nmessagebus:x:103:106::/nonexistent:/usr/sbin/nologin\nsshd:x:110:65534::/run/sshd:/usr/sbin/nologin\navahi:x:114:120:Avahi mDNS daemon,,,:/run/avahi-daemon:/usr/sbin/nologin\ngdm:x:121:128:Gnome Display Manager:/var/lib/gdm3:/bin/false\njetson:x:1000:1000:jetson,,,:/home/jetson:/bin/bash\n",
+  "/etc/shadow": {
+   "mode": "640",
+   "text": "root:!:19700:0:99999:7:::\ndaemon:*:19700:0:99999:7:::\nsshd:*:19700:0:99999:7:::\njetson:$6$2584071192951d25$kdsMfNoHrIzI5tCde9vrFk741xjCYc550X3FqtxRX7WVL.Uo8LesqgiEHUgCuOHrWJQ1jUXJ5k9eTvxpnYKSb0:19700:0:99999:7:::\n"
+  },
+  "/etc/ssh/ssh_host_ed25519_key.pub": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM9fK2xQ8rT5vW1yZ3aB4cD6eF7gH8iJ0kL1mN2oP3qR root@thor\n",
+  "/etc/ssh/sshd_config": "# This is the sshd server system-wide configuration file.  See\n# sshd_config(5) for more information.\n\nInclude /etc/ssh/sshd_config.d/*.conf\n\n#Port 22\n#AddressFamily any\n#ListenAddress 0.0.0.0\n\n#PermitRootLogin prohibit-password\n#MaxAuthTries 6\n\n#PubkeyAuthentication yes\n\n# To disable tunneled clear text passwords, change to no here!\n#PasswordAuthentication yes\n#PermitEmptyPasswords no\n\nKbdInteractiveAuthentication no\n\nUsePAM yes\n\nX11Forwarding yes\nPrintMotd no\n\nAcceptEnv LANG LC_*\n\nSubsystem\tsftp\t/usr/lib/openssh/sftp-server\n",
+  "/etc/ssh/sshd_config.d/50-cloud-init.conf": "PasswordAuthentication yes\n",
+  "/etc/sudoers": {
+   "mode": "440",
+   "text": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\nDefaults\tmail_badpass\nDefaults\tsecure_path=\"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin\"\nDefaults\tuse_pty\n\n# User privilege specification\nroot\tALL=(ALL:ALL) ALL\n\n# Allow members of group sudo to execute any command\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+  },
+  "/etc/sudoers.d/README": {
+   "mode": "440",
+   "text": "# files in this directory are read by sudo\n"
+  },
+  "/etc/sysctl.conf": "#\n# /etc/sysctl.conf - Configuration file for setting system variables\n#\n#net.ipv4.tcp_syncookies=1\n",
+  "/etc/sysctl.d/10-kernel-hardening.conf": "kernel.kptr_restrict = 1\n",
+  "/etc/sysctl.d/10-magic-sysrq.conf": "kernel.sysrq = 176\n",
+  "/etc/sysctl.d/10-network-security.conf": "net.ipv4.conf.default.rp_filter=2\nnet.ipv4.conf.all.rp_filter=2\n",
+  "/etc/sysctl.d/10-ptrace.conf": "kernel.yama.ptrace_scope = 1\n",
+  "/etc/ufw/ufw.conf": "# /etc/ufw/ufw.conf\nENABLED=yes\nLOGLEVEL=low\n",
+  "/etc/ufw/user.rules": "*filter\n:ufw-user-input - [0:0]\n:ufw-user-output - [0:0]\n### RULES ###\n\n### END RULES ###\nCOMMIT\n",
+  "/etc/ufw/user6.rules": "*filter\n:ufw6-user-input - [0:0]\n:ufw6-user-output - [0:0]\n### RULES ###\n\n### END RULES ###\nCOMMIT\n",
+  "/home/jetson/.ssh/authorized_keys": {
+   "mode": "600",
+   "text": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGq3m0f8Wq8bH1n2Yk3pQ7v4sT9uX0cR5dE6fA7gB8hC laptop\n"
+  },
+  "/home/jetson/robot_ws/README.md": "# robot workspace\n",
+  "/lib/modules/5.15.148-tegra/modules.builtin": null,
+  "/lib/modules/6.8.12-tegra/modules.builtin": "kernel/drivers/usb/core/usbcore.ko\n",
+  "/proc/device-tree/compatible": "nvidia,p4071-0000+p3834-0008\u0000nvidia,p3834-0008\u0000nvidia,tegra264\u0000",
+  "/proc/device-tree/model": "NVIDIA Jetson AGX Thor Developer Kit\u0000",
+  "/proc/sys/fs/protected_hardlinks": "1\n",
+  "/proc/sys/fs/protected_symlinks": "1\n",
+  "/proc/sys/fs/suid_dumpable": "2\n",
+  "/proc/sys/kernel/dmesg_restrict": "0\n",
+  "/proc/sys/kernel/kptr_restrict": "1\n",
+  "/proc/sys/kernel/perf_event_paranoid": "2\n",
+  "/proc/sys/kernel/randomize_va_space": "2\n",
+  "/proc/sys/kernel/unprivileged_bpf_disabled": "2\n",
+  "/proc/sys/kernel/yama/ptrace_scope": "1\n",
+  "/proc/sys/net/ipv4/conf/all/accept_redirects": "1\n",
+  "/proc/sys/net/ipv4/conf/all/accept_source_route": "0\n",
+  "/proc/sys/net/ipv4/conf/all/log_martians": "0\n",
+  "/proc/sys/net/ipv4/conf/all/rp_filter": "2\n",
+  "/proc/sys/net/ipv4/conf/all/send_redirects": "1\n",
+  "/proc/sys/net/ipv4/conf/default/accept_redirects": "1\n",
+  "/proc/sys/net/ipv4/conf/default/accept_source_route": "1\n",
+  "/proc/sys/net/ipv4/conf/default/log_martians": "0\n",
+  "/proc/sys/net/ipv4/conf/default/rp_filter": "2\n",
+  "/proc/sys/net/ipv4/conf/default/send_redirects": "1\n",
+  "/proc/sys/net/ipv4/icmp_echo_ignore_broadcasts": "1\n",
+  "/proc/sys/net/ipv4/icmp_ignore_bogus_error_responses": "1\n",
+  "/proc/sys/net/ipv4/tcp_syncookies": "1\n",
+  "/proc/sys/net/ipv6/conf/all/accept_redirects": "1\n",
+  "/proc/sys/net/ipv6/conf/all/accept_source_route": "0\n",
+  "/proc/sys/net/ipv6/conf/default/accept_redirects": "1\n",
+  "/proc/sys/net/ipv6/conf/default/accept_source_route": "0\n",
+  "/sys/kernel/security/apparmor/profiles": "/usr/sbin/cupsd (enforce)\ndocker-default (enforce)\n/usr/bin/man (enforce)\nnvidia_modprobe (enforce)\n/usr/lib/snapd/snap-confine (enforce)\nlsb_release (enforce)\n/usr/sbin/tcpdump (enforce)\nubuntu_pro_apt_news (enforce)\n",
+  "/sys/module/apparmor/parameters/enabled": "Y\n",
+  "/var/lib/apt/periodic/update-success-stamp": "",
+  "/var/lib/dpkg/status": "Package: apparmor\nStatus: install ok installed\nArchitecture: arm64\nVersion: 3.0.4-2ubuntu2.3\n\nPackage: avahi-daemon\nStatus: install ok installed\nArchitecture: arm64\nVersion: 0.8-5ubuntu5.2\n\nPackage: bluez\nStatus: install ok installed\nArchitecture: arm64\nVersion: 5.64-0ubuntu1.3\n\nPackage: docker.io\nStatus: install ok installed\nArchitecture: arm64\nVersion: 24.0.7-0ubuntu2~22.04.1\n\nPackage: gdm3\nStatus: install ok installed\nArchitecture: arm64\nVersion: 42.0-1ubuntu7.22.04.4\n\nPackage: network-manager\nStatus: install ok installed\nArchitecture: arm64\nVersion: 1.36.6-0ubuntu2\n\nPackage: nvidia-container-toolkit\nStatus: install ok installed\nArchitecture: arm64\nVersion: 1.18.1-1\n\nPackage: nvidia-container-toolkit-base\nStatus: install ok installed\nArchitecture: arm64\nVersion: 1.18.1-1\n\nPackage: nvidia-l4t-core\nStatus: install ok installed\nArchitecture: arm64\nVersion: 38.4.0-20260106000000\n\nPackage: nvidia-l4t-tools\nStatus: install ok installed\nArchitecture: arm64\nVersion: 1.0\n\nPackage: openssh-server\nStatus: install ok installed\nArchitecture: arm64\nVersion: 1:9.6p1-3ubuntu13.14\n\nPackage: sudo\nStatus: install ok installed\nArchitecture: arm64\nVersion: 1.9.9-1ubuntu2.4\n\nPackage: systemd-timesyncd\nStatus: install ok installed\nArchitecture: arm64\nVersion: 249.11-0ubuntu3.12\n\nPackage: ufw\nStatus: install ok installed\nArchitecture: arm64\nVersion: 0.36.1-4ubuntu0.1\n\nPackage: unattended-upgrades\nStatus: install ok installed\nArchitecture: arm64\nVersion: 2.8ubuntu1\n"
+ },
+ "name": "thor-jp7",
+ "state": {
+  "apt_lists_age_days": 2,
+  "bluetooth_adapter": true,
+  "command_output": {
+   "apt-get -s -o Debug::NoLocking=1 upgrade": {
+    "err": "",
+    "out": "Reading package lists...\nBuilding dependency tree...\nCalculating upgrade...\n",
+    "rc": 0
+   }
+  },
+  "connections": [
+   {
+    "port": 22,
+    "remote": "192.168.1.23"
+   }
+  ],
+  "default_route": "eth0",
+  "default_target": "graphical.target",
+  "fuses": {
+   "boot_security_info": 0,
+   "public_key_hash": 0,
+   "security_mode": 0
+  },
+  "interfaces": {
+   "docker0": [
+    "172.17.0.1"
+   ],
+   "eth0": [
+    "192.168.1.42"
+   ],
+   "l4tbr0": [
+    "192.168.55.1"
+   ],
+   "lo": [
+    "127.0.0.1"
+   ],
+   "wlan0": []
+  },
+  "kernel_release": "6.8.12-tegra",
+  "processes": [
+   {
+    "cmdline": "/sbin/init splash",
+    "comm": "systemd",
+    "pid": 1,
+    "uid": 0,
+    "unit": null
+   },
+   {
+    "cmdline": "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups",
+    "comm": "sshd",
+    "pid": 812,
+    "uid": 0,
+    "unit": "ssh.service"
+   },
+   {
+    "cmdline": "sshd: jetson [priv]",
+    "comm": "sshd",
+    "pid": 2210,
+    "uid": 0,
+    "unit": "session-3.scope"
+   },
+   {
+    "cmdline": "sshd: jetson@pts/0",
+    "comm": "sshd",
+    "pid": 2290,
+    "uid": 1000,
+    "unit": "session-3.scope"
+   },
+   {
+    "cmdline": "avahi-daemon: running [thor.local]",
+    "comm": "avahi-daemon",
+    "pid": 640,
+    "uid": 0,
+    "unit": "avahi-daemon.service"
+   },
+   {
+    "cmdline": "/usr/sbin/nvargus-daemon",
+    "comm": "nvargus-daemon",
+    "pid": 702,
+    "uid": 0,
+    "unit": "nvargus-daemon.service"
+   },
+   {
+    "cmdline": "/usr/sbin/tee-supplicant",
+    "comm": "tee-supplicant",
+    "pid": 711,
+    "uid": 0,
+    "unit": "nv-tee-supplicant.service"
+   },
+   {
+    "cmdline": "/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock",
+    "comm": "dockerd",
+    "pid": 950,
+    "uid": 0,
+    "unit": "docker.service"
+   },
+   {
+    "cmdline": "/usr/sbin/dnsmasq --conf-file=/opt/nvidia/l4t-usb-device-mode/dhcpd.conf",
+    "comm": "dnsmasq",
+    "pid": 990,
+    "uid": 0,
+    "unit": "nv-l4t-usb-device-mode.service"
+   }
+  ],
+  "rootfs_encrypted": false,
+  "sockets": [
+   {
+    "cmdline": "sshd: /usr/sbin/sshd -D [listener]",
+    "ip": "0.0.0.0",
+    "pid": 812,
+    "port": 22,
+    "process": "sshd",
+    "proto": "tcp",
+    "unit": "ssh.service"
+   },
+   {
+    "cmdline": "sshd: /usr/sbin/sshd -D [listener]",
+    "ip": "::",
+    "pid": 812,
+    "port": 22,
+    "process": "sshd",
+    "proto": "tcp",
+    "unit": "ssh.service"
+   },
+   {
+    "cmdline": "/lib/systemd/systemd-resolved",
+    "ip": "127.0.0.53",
+    "pid": 600,
+    "port": 53,
+    "process": "systemd-resolve",
+    "proto": "tcp",
+    "unit": "systemd-resolved.service"
+   },
+   {
+    "cmdline": "avahi-daemon: running",
+    "ip": "0.0.0.0",
+    "pid": 640,
+    "port": 5353,
+    "process": "avahi-daemon",
+    "proto": "udp",
+    "unit": "avahi-daemon.service"
+   },
+   {
+    "cmdline": "/usr/sbin/dnsmasq --conf-file=/opt/nvidia/l4t-usb-device-mode/dhcpd.conf",
+    "ip": "192.168.55.1",
+    "pid": 990,
+    "port": 67,
+    "process": "dnsmasq",
+    "proto": "udp",
+    "unit": "nv-l4t-usb-device-mode.service"
+   }
+  ],
+  "tee_device": true,
+  "units": {
+   "apparmor.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "avahi-daemon.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "avahi-daemon.socket": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "bluetooth.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "docker.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "gdm.service": {
+    "active": "active",
+    "enabled": "static"
+   },
+   "nv-l4t-usb-device-mode.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "nv-tee-supplicant.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "nvargus-daemon.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "serial-getty@ttyGS0.service": {
+    "active": "active",
+    "enabled": "static"
+   },
+   "serial-getty@ttyTCU0.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "ssh.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "systemd-timesyncd.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "ufw.service": {
+    "active": "active",
+    "enabled": "enabled"
+   },
+   "unattended-upgrades.service": {
+    "active": "active",
+    "enabled": "enabled"
+   }
+  },
+  "wifi_radio": "on"
+ },
+ "title": "Jetson AGX Thor (JetPack 7.1)"
+}
