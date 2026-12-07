@@ -300,10 +300,13 @@ class Unit(Op):
         elif en == 'masked' and rec['action'] != 'mask':
             _run(h, ['systemctl', 'mask', name])
         h.invalidate()
-        if act == 'active' and h.unit(name)['active'] != 'active':
+        now = h.unit(name)['active']
+        if act == 'active' and now != 'active':
             _run(h, ['systemctl', 'start', name])
-        elif act != 'active' and h.unit(name)['active'] == 'active':
-            _run(h, ['systemctl', 'stop', name])
+        elif act != 'active' and (now != 'inactive' or h.live):
+            # Stop it even if it doesn't look active yet: a service can still be starting ("activating") and
+            # come up a moment later. Stopping a stopped service is harmless.
+            _run(h, ['systemctl', 'stop', name], ok_fail=not h.unit(name)['exists'])
         if h.live and act != 'failed':
             h.run(['systemctl', 'reset-failed', name])  # don't leave a "failed" mark from a fix that was undone
             h.invalidate()
