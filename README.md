@@ -162,7 +162,7 @@ sudo python3 run.py undo last                # or an id, or "all"
 ```
 
 ```
-Jetson Hardening 1.0.0  Jetson Orin NX Engineering Reference Developer Kit · Jetson Orin NX 16GB · JetPack 5.1.2 (L4T 35.4.1) · Ubuntu 20.04.6 LTS
+Jetson Hardening 1.0.1  Jetson Orin NX Engineering Reference Developer Kit · Jetson Orin NX 16GB · JetPack 5.1.2 (L4T 35.4.1) · Ubuntu 20.04.6 LTS
 
   Score 44/100  Recommended profile   (Essentials 55  Strict 40)
 

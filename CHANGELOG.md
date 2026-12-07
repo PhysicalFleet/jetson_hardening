@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-08)
+
+- Undo and rollback now always stop a service that was stopped before the fix, even if it is still starting
+  when the undo runs. Before, a service that came up a moment late (seen with auditd on one kernel) could be
+  left running after a failed fix was rolled back.
+
 ## 1.0.0 (2026-12-06)
 
 First release.
