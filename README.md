@@ -250,6 +250,7 @@ This tool hardens one Jetson, by hand, on your desk. When you have a fleet, [Phy
 
 ## More free Jetson tools from PhysicalFleet
 
+- [jetson_monitor](https://github.com/PhysicalFleet/jetson_monitor): a live dashboard and health check for your Jetson: GPU, temperatures, power per rail, throttling, clocks and engines in your browser, with a plain-words fix for every problem. One command, no install.
 - [jetson_guides](https://github.com/PhysicalFleet/jetson_guides): deep, source-checked NVIDIA Jetson setup guides, with the full versions at [physicalfleet.io/jetson](https://physicalfleet.io/jetson), including [how to harden a Jetson](https://physicalfleet.io/jetson/jetson-security-hardening).
 - [robot_monitor](https://github.com/PhysicalFleet/robot_monitor): see what your ROS 2 robot is really doing, in one command.
 
