@@ -37,6 +37,16 @@ def sh(*argv, timeout=60):
     return p.returncode, p.stdout, p.stderr
 
 
+def settled(unit, timeout=15):
+    """A unit's state once it stopped changing (a reload shows as "activating"/"reloading" for a moment)."""
+    end = time.time() + timeout
+    while True:
+        st = sh('systemctl', 'is-active', unit)[1].strip()
+        if st not in ('activating', 'reloading', 'deactivating', 'refreshing') or time.time() > end:
+            return st
+        time.sleep(0.5)
+
+
 def snapshot():
     files = {}
     for top in ('/etc', '/home', '/opt', '/root/.ssh'):
@@ -59,7 +69,7 @@ def snapshot():
                                                       hashlib.sha256(f.read()).hexdigest()[:16])
     pk = sorted(l.split()[1] for l in sh('dpkg', '-l')[1].splitlines() if l.startswith('ii '))
     unit_files = sh('systemctl', 'list-unit-files', '--no-legend', '--no-pager')[1]
-    active = {u: sh('systemctl', 'is-active', u)[1].strip() for u in UNITS}
+    active = {u: settled(u) for u in UNITS}
     sysctl = {}
     for k in SYSCTL_KEYS:
         try:
